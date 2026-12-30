@@ -2,6 +2,13 @@
 <div class="row my-5">
     <div class="col-md-6 offset-md-3">
         <h1 class="text-center">Login</h1>
+        <% if(demoMode){ %>
+            <div class="alert alert-secondary">
+                <strong>Demo logins</strong><br>
+                Student: <code>demo_student</code> / <code>demo1234</code><br>
+                Tutor: <code>demo_tutor</code> / <code>demo1234</code>
+            </div>
+        <% } %>
         <form action="/login" method="POST" class="validated-form" novalidate>
             <div class="mb-3">
                 <label class="form-label" for="username">Username</label>
