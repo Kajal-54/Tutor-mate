@@ -1,7 +1,6 @@
 require('dotenv').config()
 const express=require('express')
 const app=express()
-const mongoose=require('mongoose')
 const path=require('path')
 const methodOverride=require('method-override')
 const ejsMate=require('ejs-mate')
@@ -14,13 +13,9 @@ const flash=require('connect-flash')
 const passport=require('passport')
 const LocalStrategy=require('passport-local');
 const User=require('./models/user')
+const db=require('./db')
 
 const PORT = process.env.PORT || 8080
-
-main().catch(err => console.log(err));
-async function main() {
-    await mongoose.connect(process.env.MONGO_URL);
-}
 
 app.engine('ejs', ejsMate)
 app.set('view engine','ejs')
@@ -77,6 +72,15 @@ app.use((err,req,res,next) => {
 })
 
 
-app.listen(8080, () => {
-    console.log("Server running on Port 8080!")
+async function main() {
+    app.locals.demoMode=await db.connect()
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`)
+        if(app.locals.demoMode)     console.log('Demo logins: demo_student / demo1234, demo_tutor / demo1234')
+    })
+}
+
+main().catch(err => {
+    console.error('Could not start TutorMate:', err)
+    process.exit(1)
 })
